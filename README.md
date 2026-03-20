@@ -1,21 +1,15 @@
-# Next.js template
+# Article Archiving
 
-This is a Next.js template with shadcn/ui.
+읽고 싶은 **웹 아티클 URL**을 모아 두는 개인용 아카이빙 웹앱입니다. 서버 없이 브라우저 **로컬 스토리지**에만 저장합니다.
 
-## Adding components
+## 기능
 
-To add components to your app, run the following command:
+- URL 등록 시 제목·설명·썸네일(가능한 경우) 미리보기
+- **폴더**로 분류 (중첩 폴더 지원)
+- **드래그 앤 드롭**으로 폴더 간 이동 (`@dnd-kit`)
+- 사이드바에서 **전체 / 미지정 / 폴더별** 목록 필터
+- 제목 편집, 삭제, 다크·라이트 테마
 
-```bash
-npx shadcn@latest add button
-```
+## 참고
 
-This will place the ui components in the `components` directory.
-
-## Using components
-
-To use the components in your app, import them as follows:
-
-```tsx
-import { Button } from "@/components/ui/button";
-```
+- 일부 사이트는 CORS·메타 태그 정책 때문에 미리보기가 비어 있을 수 있습니다.
