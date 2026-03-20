@@ -2,9 +2,18 @@
 "use server"
 
 export async function getArticleMeta(_: any, formData: FormData) {
-  const url = formData.get("url")?.toString()
+  const url = formData.get("url")?.toString().trim()
+  // 빈 제출·공백만 있으면 fetch/Microlink 쪽에서 이상 응답이 나올 수 있음
+  if (!url) {
+    return {
+      status: "error_invalid_url" as const,
+      message: "URL을 입력해 주세요.",
+    }
+  }
 
-  const res = await fetch(`https://api.microlink.io/?url=${url}`)
+  const res = await fetch(
+    `https://api.microlink.io/?url=${encodeURIComponent(url)}`
+  )
   const articleMetadataResponse = await res.json()
 
   if (articleMetadataResponse.code === "EINVALURL") {
@@ -28,12 +37,23 @@ export async function getArticleMeta(_: any, formData: FormData) {
 
   const { data } = articleMetadataResponse
 
+  if (data == null) {
+    return {
+      status: "error_policy",
+      message: "메타데이터를 가져오지 못했습니다. URL만 저장할 수 있어요.",
+      url,
+      savedAt: nowDateString,
+    }
+  }
+
+  const imageUrl = typeof data.image?.url === "string" ? data.image.url : ""
+
   return {
-    status: "success",
-    title: data.title,
-    description: data.description,
-    url: data.url,
-    image: data.image.url,
+    status: "success" as const,
+    title: data.title ?? "",
+    description: data.description ?? "",
+    url: data.url ?? url,
+    image: imageUrl,
     savedAt: nowDateString,
   }
 }
