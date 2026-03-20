@@ -4,7 +4,6 @@ import { Plus } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 type Props = {
-  /** 폴더 만들기 클릭 → 이름 입력 다이얼로그를 열기 */
   onRequestCreateFolder: () => void
 }
 

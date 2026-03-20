@@ -52,21 +52,23 @@ export default function FolderSidebar(props: FolderSidebarProps) {
 
   return (
     <>
-      <aside className="flex w-56 shrink-0 flex-col border-r bg-muted/30 p-2">
+      <aside className="flex max-h-full min-h-0 w-56 shrink-0 flex-col border-r bg-muted/30 p-2">
         <FolderSidebarHeader
           selectedFolderId={selectedFolderId}
           onRequestAddFolder={openFolderNameDialog}
         />
         <FolderSidebarTreeProvider value={treeValue}>
-          <AllArticlesSidebarRow />
-          <div className="flex flex-col">
-            {rootFolders.map((f) => (
-              <FolderRow key={f.id} folderId={f.id} name={f.name} depth={0} />
-            ))}
-          </div>
+          <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+            <AllArticlesSidebarRow />
+            <div className="flex flex-col">
+              {rootFolders.map((f) => (
+                <FolderRow key={f.id} folderId={f.id} name={f.name} depth={0} />
+              ))}
+            </div>
 
-          <div className="mt-3 border-t border-border/80 pt-3">
-            <UnassignedSidebarRow />
+            <div className="mt-3 border-t border-border/80 pt-3">
+              <UnassignedSidebarRow />
+            </div>
           </div>
         </FolderSidebarTreeProvider>
       </aside>

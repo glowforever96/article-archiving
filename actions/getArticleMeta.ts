@@ -3,7 +3,6 @@
 
 export async function getArticleMeta(_: any, formData: FormData) {
   const url = formData.get("url")?.toString().trim()
-  // 빈 제출·공백만 있으면 fetch/Microlink 쪽에서 이상 응답이 나올 수 있음
   if (!url) {
     return {
       status: "error_invalid_url" as const,

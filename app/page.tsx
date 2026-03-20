@@ -2,11 +2,14 @@
 
 import { useState, type ComponentType } from "react"
 import {
+  closestCorners,
+  type CollisionDetection,
   DndContext,
   DragEndEvent,
   DragOverlay,
   DragStartEvent,
   PointerSensor,
+  pointerWithin,
   useSensor,
   useSensors,
 } from "@dnd-kit/core"
@@ -32,6 +35,12 @@ function droppableIdToFolderId(droppableId: string): string | null {
   if (droppableId === ALL_ARTICLES_DROP_ZONE_ID) return null
   if (droppableId.startsWith("folder-")) return droppableId.slice(7)
   return null
+}
+
+const folderDropCollisionDetection: CollisionDetection = (args) => {
+  const inside = pointerWithin(args)
+  if (inside.length > 0) return inside
+  return closestCorners(args)
 }
 
 export default function Page() {
@@ -82,6 +91,7 @@ export default function Page() {
 
   return (
     <DndContext
+      collisionDetection={folderDropCollisionDetection}
       sensors={sensors}
       onDragStart={handleDragStart}
       onDragEnd={handleDragEnd}

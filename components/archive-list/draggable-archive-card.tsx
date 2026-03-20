@@ -20,7 +20,6 @@ export default function DraggableArchiveCard({
     data: { url: item.url, archive: item },
   })
 
-  // 카드 li 높이는 썸네일(150px) + 헤더/설명 영역에 맞춤
   return (
     <li
       ref={setNodeRef}

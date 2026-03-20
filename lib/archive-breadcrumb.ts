@@ -4,9 +4,6 @@ import {
   UNASSIGNED_FOLDER_SELECTION,
 } from "@/components/folder-sidebar/types"
 
-/**
- * 선택된 폴더 id 에서 루트까지 거슬러 올라가 이름 배열 (루트 → … → 현재)
- */
 function folderPathFromRoot(folders: Folder[], folderId: string): string[] {
   const byId = new Map(folders.map((f) => [f.id, f]))
   const names: string[] = []
@@ -20,12 +17,6 @@ function folderPathFromRoot(folders: Folder[], folderId: string): string[] {
   return names
 }
 
-/**
- * 아카이브 목록 상단용 breadcrumb 문구.
- * - 전체: `전체 > 저장된 아티클`
- * - 미지정: `미지정 > 저장된 아티클`
- * - 폴더: `폴더 > (상위…) > 현재폴더 > 저장된 아티클` — 첫 칸은 섹션 의미의 "폴더"
- */
 export function getArchiveListBreadcrumbSegments(
   selectedFolderId: SelectedFolderId,
   folders: Folder[]

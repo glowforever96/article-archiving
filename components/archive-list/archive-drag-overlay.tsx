@@ -21,7 +21,6 @@ export default function ArchiveDragOverlay({ item }: Props) {
         />
         <span className="line-clamp-2 leading-snug">{title}</span>
       </div>
-      {/* 카드 썸네일과 동일 2:1 비율 (320×160) */}
       <div
         className="relative w-full bg-muted"
         style={{ aspectRatio: "320 / 160" }}

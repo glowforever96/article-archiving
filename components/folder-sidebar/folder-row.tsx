@@ -31,7 +31,7 @@ export default function FolderRow({ folderId, name, depth }: FolderRowProps) {
         onClick={() => onSelectFolder(folderId)}
         onKeyDown={(e) => e.key === "Enter" && onSelectFolder(folderId)}
         className={cn(
-          "flex cursor-pointer items-center gap-1 rounded-md px-2 py-1.5 text-sm transition-colors hover:bg-muted",
+          "flex min-h-9 cursor-pointer items-center gap-1 rounded-md px-2 py-1.5 text-sm transition-colors hover:bg-muted",
           isSelected && "bg-muted font-medium",
           isOver && "ring-2 ring-primary"
         )}

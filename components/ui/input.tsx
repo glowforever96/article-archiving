@@ -2,7 +2,6 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
-/** ref 전달 가능 (다이얼로그 포커스 등에 사용) */
 const Input = React.forwardRef<HTMLInputElement, React.ComponentProps<"input">>(
   function Input({ className, type, ...props }, ref) {
     return (

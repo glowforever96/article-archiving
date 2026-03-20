@@ -24,7 +24,7 @@ export default function AllArticlesSidebarRow() {
         }
       }}
       className={cn(
-        "mb-1 flex cursor-pointer items-center gap-1 rounded-md px-2 py-1.5 text-sm transition-colors hover:bg-muted",
+        "mb-1 flex min-h-9 cursor-pointer items-center gap-1 rounded-md px-2 py-1.5 text-sm transition-colors hover:bg-muted",
         isSelected && "bg-muted font-medium",
         isOver && "ring-2 ring-primary"
       )}
